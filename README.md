@@ -1,2 +1,2 @@
 # danmaku_comment
-Meetのチャットをニコ動みたいに流すやつ
+GoogleMeetのチャットをニコ動みたいに流すやつ
