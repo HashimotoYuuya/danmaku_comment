@@ -1,0 +1,2 @@
+# danmaku_comment
+Meetのチャットをニコ動みたいに流すやつ
