@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "弾幕コメント for Google Meet",
+  "version": "1.0.0",
+  "description": "Google MeetのチャットをニコニコMeet風の弾幕として隣のタブに表示します",
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://meet.google.com/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://meet.google.com/*"],
+      "js": ["meet-watcher.js", "danmaku.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "exclude_matches": ["https://meet.google.com/*"],
+      "js": ["danmaku.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "弾幕コメント設定"
+  }
+}

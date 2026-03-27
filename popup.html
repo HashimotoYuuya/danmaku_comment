@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>弾幕コメント設定</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 300px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      color: #202124;
+      background: #fff;
+    }
+
+    h1 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e8eaed;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .field label .val {
+      font-weight: normal;
+      color: #5f6368;
+      font-size: 12px;
+      min-width: 64px;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #1a73e8;
+    }
+
+    input[type="color"] {
+      width: 44px;
+      height: 28px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      cursor: pointer;
+      padding: 1px 2px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e8eaed;
+    }
+
+    .toggle-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #1a73e8;
+      cursor: pointer;
+    }
+
+    .toggle-row label {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* プレビュー */
+    .preview {
+      margin: 14px 0 12px;
+      height: 56px;
+      background: #111;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .preview-text {
+      position: absolute;
+      white-space: nowrap;
+      font-weight: bold;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: preview-danmaku 4s linear infinite;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1;
+    }
+
+    @keyframes preview-danmaku {
+      from { left: 105%; }
+      to   { left: -60%; }
+    }
+
+    /* ボタン */
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+
+    #testBtn {
+      background: #f1f3f4;
+      color: #202124;
+    }
+    #testBtn:hover { background: #e8eaed; }
+
+    #saveBtn {
+      background: #1a73e8;
+      color: #fff;
+    }
+    #saveBtn:hover { background: #1557b0; }
+
+    .saved-msg {
+      text-align: center;
+      font-size: 12px;
+      color: #188038;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>弾幕コメント for Meet</h1>
+
+  <div class="toggle-row">
+    <input type="checkbox" id="enabled">
+    <label for="enabled">弾幕を有効にする</label>
+  </div>
+
+  <div class="field">
+    <label>
+      文字色
+      <input type="color" id="color" value="#ffffff">
+    </label>
+  </div>
+
+  <div class="field">
+    <label>
+      文字サイズ
+      <span class="val" id="fontSizeVal">36 px</span>
+    </label>
+    <input type="range" id="fontSize" min="16" max="72" step="2" value="36">
+  </div>
+
+  <div class="field">
+    <label>
+      速度
+      <span class="val" id="speedVal">200 px/s</span>
+    </label>
+    <input type="range" id="speed" min="50" max="600" step="10" value="200">
+  </div>
+
+  <div class="field">
+    <label>
+      透明度
+      <span class="val" id="opacityVal">90 %</span>
+    </label>
+    <input type="range" id="opacity" min="0.1" max="1" step="0.05" value="0.9">
+  </div>
+
+  <!-- ライブプレビュー -->
+  <div class="preview">
+    <span class="preview-text" id="previewText">ニコニコ弾幕！ここに流れます</span>
+  </div>
+
+  <div class="btn-row">
+    <button id="testBtn">テスト送信</button>
+    <button id="saveBtn">保存</button>
+  </div>
+  <div class="saved-msg" id="savedMsg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
